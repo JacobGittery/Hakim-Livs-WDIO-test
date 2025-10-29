@@ -1,0 +1,32 @@
+npm install axios
+
+
+
+///// USER
+
+Create account
+
+*GIVEN* I am a new potential customer
+*WHEN* I create an account
+*THEN* a notification that my account has been successfully created
+
+Login user
+
+*GIVEN* I have an existing user account
+*WHEN* I log in with my account
+*THEN* I get navigated to homepage with my account email adress displayed so I can see who is logged in.
+
+///// SHOP
+
+Add products to basket
+
+*GIVEN* I am a potential customer
+*WHEN* I add my products
+*THEN* I should be able to see my products in my basket
+
+Complete transaction
+
+*GIVEN* I am a potential customer
+*WHEN* I add my products and go to checkout
+*THEN* I can fill out my details and complete my transactions
+
