@@ -58,9 +58,20 @@ export const config = {
         // browserName: 'chrome',
         browserName: 'chrome',
         maxInstances: 1,
+        'goog:chromeOptions': {
+            args: [
+                '--headless',
+                '--no-sandbox',
+                '--disable-dev-shm-usage',
+                '--disable-gpu'
+            ]
+        }
         }, {
         browserName: 'firefox',
         maxInstances: 1,
+        'moz:firefoxOptions': {
+            args: ['-headless']
+            }
         }, 
     // ...       
         // browserVersion: '141.0.7390.78' // or "firefox", "microsoftedge", "safari"
@@ -73,7 +84,7 @@ export const config = {
     // Define all options that are relevant for the WebdriverIO instance here
     //
     // Level of logging verbosity: trace | debug | info | warn | error | silent
-    logLevel: 'info',
+    logLevel: 'error',
     //
     // Set specific log levels per logger
     // loggers:
