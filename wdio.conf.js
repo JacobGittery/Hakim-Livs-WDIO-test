@@ -24,7 +24,7 @@ export const config = {
     //
     specs: [
         // ToDo: define location for spec files here
-        './test/specs/**/*.js'
+        './test/specs/**/**.js'
     ],
     // Patterns to exclude.
     exclude: [
@@ -63,14 +63,18 @@ export const config = {
                 '--headless',
                 '--no-sandbox',
                 '--disable-dev-shm-usage',
-                '--disable-gpu'
+                '--disable-gpu',
+                '--window-size=1920,1080' 
             ]
         }
         }, {
         browserName: 'firefox',
         maxInstances: 1,
         'moz:firefoxOptions': {
-            args: ['-headless']
+            args: [
+                '-headless',
+                '-window-size=1920,1080' 
+            ]
             }
         }, 
     // ...       

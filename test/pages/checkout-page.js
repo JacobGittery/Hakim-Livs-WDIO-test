@@ -66,6 +66,10 @@ class CheckoutPage {
         await this.submitOrderBtn.click();
     }
     async confirmSuccessfulOrder() {
+        await this.emailOnConfirmedOrder.waitForDisplayed({
+            timeout: 7000,
+            timeoutMsg: 'Expected error message element to appear on order.'
+        });        
         // wait until browser shows any confirmation so it doesn't skip validation
         await browser.waitUntil(
             async () => (await this.emailOnConfirmedOrder.getText()).trim() !== '',
@@ -77,6 +81,10 @@ class CheckoutPage {
         return await this.emailOnConfirmedOrder.getText();
     }
     async displayOrderError() {
+        await this.formErrorMsg.waitForDisplayed({
+            timeout: 7000,
+            timeoutMsg: 'Expected error message element to appear on order.'
+        });
         // wait until browser shows any confirmation so it doesn't skip validation
         await browser.waitUntil(
             async () => (await this.formErrorMsg.getText()).trim() !== '',
