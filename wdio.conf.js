@@ -1,3 +1,4 @@
+import allureReporter from '@wdio/allure-reporter';
 import { loadTestData } from './utils/testDataManager.js';
 
 export const config = {
@@ -61,13 +62,11 @@ export const config = {
         'goog:chromeOptions': {
             args: [
                 '--headless',
-                '--no-sandbox',
-                '--disable-dev-shm-usage',
-                '--disable-gpu',
                 '--window-size=1920,1080' 
             ]
         }
-        }, {
+        }, 
+        {
         browserName: 'firefox',
         maxInstances: 1,
         'moz:firefoxOptions': {
@@ -151,11 +150,19 @@ export const config = {
     // Test reporter for stdout.
     // The only one supported by default is 'dot'
     // see also: https://webdriver.io/docs/dot-reporter
-    reporters: ['spec', ['allure', {
-        outputDir: 'allure-results',
-        disableWebdriverStepsReporting: false,
-        disableWebdriverScreenshotsReporting: false,
-    }]],
+    reporters: ['spec', ["html-nice", {
+            outputDir: './reports/html-reports/',
+            filename: 'report.html',
+            reportTitle: 'Test Report Title',
+            linkScreenshots: true,
+            //to show the report in a browser when done
+            showInBrowser: true,
+            collapseTests: false,
+            //to turn on screenshots after every test
+            useOnAfterCommandForScreenshot: false
+        }
+        ]
+    ],
 
     // Options to be passed to Mocha.
     // See the full list at http://mochajs.org/
@@ -186,7 +193,7 @@ export const config = {
         console.log('>>> [Teardown] Resetting database...');
         // If you want to restore to a clean state again:
         await loadTestData('./testData/seedData.json');
-    }
+    },
     /**
      * Gets executed before a worker process is spawned and can be used to initialize specific service
      * for that worker as well as modify runtime environments in an async fashion.
@@ -242,8 +249,9 @@ export const config = {
     /**
      * Function to be executed before a test (in Mocha/Jasmine) starts.
      */
-    // beforeTest: function (test, context) {
-    // },
+    beforeTest: function (test, context) {
+        allureReporter.addLabel("browser", browser.capabilities.browserName);
+    },
     /**
      * Hook that gets executed _before_ a hook within the suite starts (e.g. runs before calling
      * beforeEach in Mocha)
